@@ -1,0 +1,5 @@
+career-data/
+.venv/
+__pycache__/
+.career-kit.json
+.claude/
