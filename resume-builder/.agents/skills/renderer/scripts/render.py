@@ -9,6 +9,7 @@ import re
 import shutil
 import subprocess
 import sys
+from datetime import datetime
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -156,6 +157,17 @@ def convert_with_office(docx, pdf):
     return pdf.exists()
 
 
+def archive(files):
+    """Move an earlier version aside so a resume that was already sent is never lost."""
+    old = [f for f in files if f.exists()]
+    if old:
+        folder = old[0].parent / "history" / datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+        folder.mkdir(parents=True)
+        for f in old:
+            f.replace(folder / f.name)
+        print(f"Previous version moved to {folder}")
+
+
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -179,12 +191,14 @@ def main():
     label = re.sub(r"[^\w\- ]", "", f"{name} {draft.get('target', 'resume')}").strip().replace(" ", "_")[:80]
     docx, pdf = out / f"{label}.docx", out / f"{label}.pdf"
     paper = draft.get("paper", "letter")
-    pdf.unlink(missing_ok=True)
+    snapshot = out / f"{label}.draft.json"
+    archive([docx, pdf, snapshot])
     write_docx(docx, content, args.template, paper, name)
     if not (args.template and convert_with_office(docx, pdf)):
         write_pdf(pdf, content, paper, name)
         if args.template:
             print("WARNING: no Word or LibreOffice found, so the PDF uses the default layout, not your template.")
+    shutil.copyfile(args.draft, snapshot)
     print(f"DOCX {docx}\nPDF  {pdf}")
 
 

@@ -95,6 +95,14 @@ class Flow(unittest.TestCase):
         code, out = self.build()
         self.assertEqual(code, 0, out)
 
+    def test_rerender_keeps_previous_version(self):
+        self.build()
+        self.bullet()["text"] = "Trained 6 nurses on the charting system."
+        code, out = self.build()
+        self.assertEqual(code, 0, out)
+        old = list((self.data / "output" / "history").glob("*/*"))
+        self.assertEqual(sorted(p.suffix for p in old), [".docx", ".json", ".pdf"])
+
     def test_blocked_term_fails(self):
         (self.data / "blocklist.txt").write_text("charting system\n", encoding="utf-8")
         self.assertIn("blocked term", self.build()[1])
