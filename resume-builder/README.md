@@ -9,13 +9,14 @@ files match the draft. It cannot judge wording, so read your resume before sendi
 
 ## Start
 1. Open this folder in your agent CLI.
-2. Say **init career kit**. In Claude Code, first say "read .agents/skills/career-init/SKILL.md and
-   follow it", then restart it. (`/init` is a different, built-in command.)
+2. Run **/career-init** in Claude Code, or say **init career kit** in other CLIs.
 3. Put old resumes, reports or notes in `career-data/inbox/`.
 
 If your CLI does not pick up the skills, say "read AGENTS.md and run init".
 
 ## Commands
+In Claude Code these are also slash commands: `/career-init`, `/init-kb`, `/update-kb`, `/prep-resume`.
+
 | Say | What happens |
 |---|---|
 | init career kit | Installs packages and creates your data folder |

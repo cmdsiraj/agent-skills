@@ -12,7 +12,8 @@ from pathlib import Path
 SECRET = re.compile(
     r"(sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|"
     r"-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----|"
-    r"\b\d{3}-\d{2}-\d{4}\b|(?i:password|api[_-]?key|secret|token)\s*[:=]\s*\S+)")
+    r"\b\d{3}-\d{2}-\d{4}\b|"
+    r"""(?i:password|api[_-]?key|secret|token)["']?\s*[:=]\s*(?:"[^"\n]*"|'[^'\n]*'|\S+))""")
 TEXT_TYPES = {".txt", ".md", ".json", ".yaml", ".yml", ".csv", ".html", ".htm", ".py", ".ipynb"}
 
 

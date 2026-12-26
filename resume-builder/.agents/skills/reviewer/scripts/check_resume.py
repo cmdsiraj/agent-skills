@@ -21,7 +21,8 @@ HEADINGS = {"Experience", "Education", "Skills", "Projects", "Certifications", "
             "Volunteer Experience", "Publications", "Clinical Experience", "Teaching Experience",
             "Research Experience", "Additional Experience", "Activities"}
 NUMBER = re.compile(r"[$\u20ac\u00a3\u20b9]?\d+(?:[.,]\d+)*(?:\s?(?:%|percent|k|m|bn|b|x|\+)(?![a-z]))?", re.I)
-QUANTITY = re.compile(r"\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|"
+QUANTITY = re.compile(r"\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|"
+                      r"sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|"
                       r"hundred|thousand|million|billion|dozen|hundreds|thousands|millions|double[ds]?|triple[ds]?|"
                       r"quadrupled|half|halved|percent)\b", re.I)
 MAX_BYTES = 2_500_000

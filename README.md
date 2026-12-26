@@ -2,7 +2,7 @@
 
 | Skill | What it does | Status |
 |---|---|---|
-| [career-kit](career-kit/) | Builds a career knowledge base and Word/PDF resumes from it | Early |
+| [resume-builder](resume-builder/) | Builds a career knowledge base and Word/PDF resumes from it | Early |
 
 ## How to use one
 1. Clone or download this repo.
